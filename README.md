@@ -13,14 +13,18 @@ django_validated_jsonfield is an inplace replacement for django JSONField which 
 
 Replace your JSONField import
 
-`from django.db.models import JSONField` or `from django.contrib.postgres.fields import JSONField`
+```python
+from django.db.models import JSONField` or `from django.contrib.postgres.fields import JSONField
+```
 
 by 
 
-`from django_validated_jsonfield import ValidatedJSONField as JSONField`
+```python
+from django_validated_jsonfield import ValidatedJSONField as JSONField
+```
 
 ## models
-`
+```python
 class MyModel(models.Model):
     _data_schema = {
         "type": "object",
@@ -33,20 +37,20 @@ class MyModel(models.Model):
     }
 
     data = JSONField(schema=_data_schema, editable=True)
-`
+```
 
 ## Rest Framework serializers
 
 ### As defined field:
 
 replace
-`
+```python
 from rest_framework.serializers import JSONField
-`
+```
 by
-`
+```python
 from django_validated_jsonfield import ValidatedJSONFieldSerializer as JSONField
-`
+```
 
 The updated JSONField expect to receive a "schema" and "json_validator_cls" argument at initilization.
 
@@ -54,26 +58,26 @@ The updated JSONField expect to receive a "schema" and "json_validator_cls" argu
 
 Add the ValidatedJsonModelSerializerMixin to your ModelSerializer classes.
 
-`
+```python
 from django_validated_jsonfield import ValidatedJsonModelSerializerMixin
 
 class MyModelSerializer(ValidatedJsonModelSerializerMixin, serializers.ModelSerializer):
     class Meta:
         model = MyModel
         exclude = []
-`
+```
 
 
 ## Swagger documentation (drf_yasg)
 
 add the following block to your django settings.py file
 
-`
+```python
 from django_validated_jsonfield.yasg import DEFAULT_FIELD_INSPECTORS
 SWAGGER_SETTINGS = {
     'DEFAULT_FIELD_INSPECTORS': DEFAULT_FIELD_INSPECTORS
 }
-`
+```
 
 you should see the json field of your model being documented in Swagger
 
