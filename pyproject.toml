@@ -4,11 +4,11 @@ name = "django-validated-jsonfield"
 version = "1.0.4"
 authors = ["Loic Quertenmont <loic@youmeal.io>"]
 description = "Add a schema with validation to your jsonfield"
+license = "MIT"
 readme = "README.md"
 repository = "https://gitlab.com/loic.quertenmont/django_validated_jsonfield"
 homepage = "https://gitlab.com/loic.quertenmont/django_validated_jsonfield"
 keywords = ["django", "JSONField", "json-schema", "drf-yasg", "coreapi"]
-licence="MIT"
 packages = [
     { include = "django_validated_jsonfield" },
 ]
