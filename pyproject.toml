@@ -1,7 +1,7 @@
 [tool]
 [tool.poetry]
 name = "django-validated-jsonfield"
-version = "1.0.4"
+version = "1.0.5"
 authors = ["Loic Quertenmont <loic@youmeal.io>"]
 description = "Add a schema with validation to your jsonfield"
 license = "MIT"
