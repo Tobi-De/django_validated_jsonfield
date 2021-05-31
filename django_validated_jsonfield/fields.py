@@ -3,6 +3,9 @@ import copy
 import json
 
 import jsonschema
+from jsonschema_to_openapi.convert import convert as convert_to_openapi
+
+from .converter import to_json_schema
 
 try:
     from django.db.models import JSONField
@@ -42,11 +45,14 @@ class ValidatedJSONField(JSONField):
     A models.JSONField subclass that supports the JSON schema validation.
     """
 
-    @cached_property
+    @property
     def _get_default(self):
-        obj = [] if self.isArray else {}
-        if(self.json_validator_cls):
-            self.json_validator_cls.validate(obj)
+        try:
+            obj = [] if self.isArray else {}
+            if(self.json_validator_cls):
+                self.json_validator_cls.validate(obj)
+        except:
+            obj = None
         return lambda: obj
 
     def run_validators(self, value):
@@ -59,16 +65,20 @@ class ValidatedJSONField(JSONField):
 
     def __init__(self, *args, schema=None, default=None, blank=False, **kwargs):
         self.schema = schema
+        self.jsschema = schema
         if schema is not None:
-            self.json_validator_cls = ExtendedJsonValidatorWithDefault(schema)
+            self.jsschema = to_json_schema(schema, {"supportPatternProperties": True})
+            self.json_validator_cls = ExtendedJsonValidatorWithDefault(self.jsschema)
+            self.coreapi_schema = convert_to_openapi(copy.deepcopy(self.schema) )
         else:
             self.json_validator_cls = None
+            self.coreapi_schema = None
 
         self.isArray = False
-        if(self.schema is not None):
-            if(default==list or default==[]):
+        if(schema is not None):
+            if(default==list or default==[] or str(schema.get("type","")).lower()=="array"):
                 self.isArray=True
-            elif(default==dict or default=={}):
+            elif(default==dict or default=={} or str(schema.get("type","")).lower()=="object"):
                 self.isArray=False
             elif(default is not None):
                 print("#WARNING# ValidatedJSONField: default argument is not allowed, as default is taken from schema", default)
