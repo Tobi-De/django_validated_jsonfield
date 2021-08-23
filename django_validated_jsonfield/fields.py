@@ -26,7 +26,7 @@ def extend_with_default(validator_class):
 
     def set_defaults(validator, properties, instance, schema):
         for property_, subschema in properties.items():
-            if "default" in subschema and not isinstance(instance, list):
+            if "default" in subschema and isinstance(instance, dict):
                 instance.setdefault(property_, subschema["default"])
 
         for error in validate_properties(
